@@ -92,7 +92,13 @@ Results on the cardiovascular dataset (from `Hyper_Model.ipynb`, 20% hold-out, 4
 
 **These perfect scores are a red flag, not a win.** KNN with k=5 and a plain MLP both reaching 100% on a 13-feature clinical table means the rows are not independent samples: the file is almost certainly a large synthetic or oversampled expansion of the 303-row Cleveland heart-disease dataset (26,083 rows, zero exact duplicates, yet perfectly separable). The 86.8% logistic regression score is the only number in that table I would quote as a realistic baseline.
 
-For the same reason, the diabetes and stroke pages do not report a score at all. They refit on the full dataset at page load with resampling applied before the split, which inflates any metric you could compute from them.
+### The stroke page
+
+The stroke dataset is a **44,006-row synthetic rebuild**, not the original data: 46.3% of its rows are labelled stroke (23,627 negative, 20,379 positive) and it contains no duplicate rows. The public Kaggle stroke dataset it is derived from has 5,110 rows at about 4.9% positive. A Random Forest on a held-out 20% split scores accuracy 0.989, precision 0.977, recall 1.000 and ROC-AUC 0.9998, and it flags 47% of cases as positive.
+
+That is a score of the dataset, not of clinical skill. Perfectly separable labels mean the synthetic file encodes the answer, so the 99% figure says nothing about how the model would behave on real patients. I tried the standard imbalance remedies and they changed nothing: class weighting gave accuracy 0.988 and recall 0.9995, and tuning the threshold on a validation split picked 0.0, which labels every patient positive. The shipped model is therefore the plain Random Forest at 0.5, and the app shows its estimated probability instead of hiding it. It is a teaching prototype.
+
+The diabetes page still reports no score: it refits on the full dataset at page load with resampling applied before the split, which inflates any metric you could compute from it.
 
 What the project does show, and what a reviewer should read it as: a working multi-page app, three separate data pipelines, class-imbalance handling, model persistence, and a model comparison study that is honest about its own leakage.
 

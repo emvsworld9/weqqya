@@ -126,13 +126,9 @@ if result ==1:
 else:
     text_result="✅ The patient is not at risk of stroke."
 start_text = f"""
-This is just an expectation
-from a program and not sure 
- please check with your doctor
-but this program expects that
-We hope that you are always
-in good health \n\n
-
+This is an estimate from a simple statistical model, not a medical diagnosis.
+For this profile the model estimates a stroke risk of {pos_perc * 100:.0f}%.
+Please check with a doctor about anything that worries you, and take care.
 """
 st.write("-"*50)
 end_text="""*WARNING*\n
@@ -165,13 +161,13 @@ if submit_button:
 
     # عرض النتيجة والصورة
     if result == 1:
-        st.error(f"⚠️ The patient is at risk of stroke!  ")
+        st.error(f"⚠️ The patient is at risk of stroke. Estimated risk: {pos_perc * 100:.0f}%")
         st.image("https://media.mehrnews.com/d/2018/11/05/4/2947868.jpg", width=600)
 
         # عرض النص التحذيري بعد الصورة
         st.write_stream(stream_data(end_text))
     else:
-        st.success(f"✅ The patient is not at risk of stroke.  ")
+        st.success(f"✅ The patient is not at risk of stroke. Estimated risk: {pos_perc * 100:.0f}%")
         st.image("https://astrologer.swayamvaralaya.com/wp-content/uploads/2012/08/health1.jpg", width=600)
 
 
