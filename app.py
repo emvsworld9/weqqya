@@ -5,7 +5,7 @@ st.set_page_config(page_title="Weqaya", layout="wide")
 # Navigation
 PAGES = {
     "Home": r"home_page_1.py",
-    "Hypertension": r"first.py",
+    "Cardiovascular risk": r"first.py",
     "Diabetes":r"second.py",
     "Stroke":r"third.py"
 }
@@ -16,8 +16,8 @@ page = st.sidebar.radio("Select a page", list(PAGES.keys()))
 # Display the selected page
 if page == "Home":
     exec(open(PAGES["Home"], encoding="utf-8").read())
-elif page == "Hypertension":
-    exec(open(PAGES["Hypertension"]).read())
+elif page == "Cardiovascular risk":
+    exec(open(PAGES["Cardiovascular risk"]).read())
 elif page == "Diabetes":
     with open(PAGES["Diabetes"], "r", encoding="utf-8") as f:
         content = f.read()

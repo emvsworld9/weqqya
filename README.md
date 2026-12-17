@@ -1,6 +1,6 @@
 # Weqaya (وقاية) - Multi-disease risk prediction app
 
-A Streamlit web app with three health-risk calculators: cardiovascular (the "hypertension" page), diabetes, and stroke. Each page takes a short clinical form, runs a scikit-learn model, and shows a risk estimate with a probability.
+A Streamlit web app with three health-risk calculators: cardiovascular, diabetes, and stroke. Each page takes a short clinical form, runs a scikit-learn model, and shows a risk estimate with a probability.
 
 > **This is an educational prototype, not a medical device.** It is built on public datasets to demonstrate an end-to-end ML pipeline: data cleaning, class-imbalance handling, model training, model persistence and a deployed interface. It is not validated for clinical use and must not be used to make health decisions.
 
@@ -11,7 +11,7 @@ Built as the final project of the **DEPI (Digital Egypt Pioneers Initiative) AI 
 | Page | Inputs | Output |
 |---|---|---|
 | Home | none | Project intro, bilingual (English / Arabic) |
-| Cardiovascular risk ("Hypertension") | 13 clinical inputs: age, sex, chest pain type, resting BP, cholesterol, fasting blood sugar, resting ECG, max heart rate, exercise angina, ST depression, ST slope, vessels, thalassemia scan | Risk class + probability |
+| Cardiovascular risk | 13 clinical inputs: age, sex, chest pain type, resting BP, cholesterol, fasting blood sugar, resting ECG, max heart rate, exercise angina, ST depression, ST slope, vessels, thalassemia scan | Risk class + probability |
 | Diabetes risk | 8 inputs: gender, age, hypertension, heart disease, smoking history, BMI, HbA1c, blood glucose | Risk class + probability |
 | Stroke risk | 8 inputs: sex, age, hypertension, heart disease, ever married, average glucose, BMI, smoking status | Risk class + probability |
 
@@ -98,7 +98,7 @@ What the project does show, and what a reviewer should read it as: a working mul
 
 ## Known rough edges
 
-- **The cardiovascular page is named "Hypertension" but the data is heart disease.** The features (chest pain type, ST depression, fluoroscopy vessels, thalassemia scan) are cardiology-diagnosis variables, and the notebook's own target axis is labelled "Heart Diseases Status". A cardiologist reading the app would spot this in seconds. The honest fix is to rename the page to "Cardiovascular risk" or swap in a real hypertension dataset; a rename is a ten-minute change.
+- **The page is called "Cardiovascular risk" now, but its data is still heart-disease data.** The features (chest pain type, ST depression, fluoroscopy vessels, thalassemia scan) are cardiology-diagnosis variables, and the notebook's own target axis is labelled "Heart Diseases Status". The label matches the data; the file name `first.py` and the dataset file `data/hypertension(26k,14).csv` were left alone so nothing else broke. Renaming those two is the tidy next step.
 - **Two pages train at load time.** `second.py` and `third.py` fit a Random Forest every time the page opens, which is slow and makes the app's behaviour depend on the random seed. Saving those models the way `first.py` does would make the app faster and the results reproducible.
 - **The navigation uses `exec(open(...).read())`.** It works, but it hides the page structure from Streamlit and from linters. `st.Page` / `st.navigation` (Streamlit 1.36+) or a plain `import` of a `render()` function is the cleaner pattern.
 - **Remote images are hotlinked** from Bing, Mehr News, Cleveland Clinic and a horoscope site inside `first.py` and `third.py`. They can disappear or be unlicensed. Local assets are safer.

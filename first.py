@@ -8,11 +8,11 @@ import seaborn as sns
 import plotly.express as px
 
 # App Title and Intro
-st.title('Hypertension Prediction System ')
+st.title('Cardiovascular Risk Prediction System')
 image_url = "https://th.bing.com/th/id/OIP.3OHMSFQptjBxVUPoNPGxsQHaFX?w=510&h=370&rs=1&pid=ImgDetMain"
-st.image(image_url, caption="Early detection and prevention of hypertension is key to a healthier life.", use_container_width=True)
-st.write("**Welcome to the Hypertension Prediction System!**\n"
-         "This app uses machine learning to predict the likelihood of hypertension based on various health factors.\n"
+st.image(image_url, caption="Early detection and prevention of cardiovascular disease is key to a healthier life.", use_container_width=True)
+st.write("**Welcome to the Cardiovascular Risk Prediction System!**\n"
+         "This app uses machine learning to predict the likelihood of cardiovascular disease based on various clinical factors.\n"
          "Please enter your information below and get insights about your health risk.\n")
 
 # Data Import and Preprocessing
@@ -23,7 +23,7 @@ df = pd.read_csv(r'data/hypertension(26k,14).csv')
 def get_fig_Chest_Pain_Type(data):
     mean_risk = data.groupby("cp")["target"].mean().reset_index()
     fig = px.bar(mean_risk, x="cp", y="target",
-                 title="Average Hypertension Risk by Chest Pain Type",
+                 title="Average Cardiovascular Risk by Chest Pain Type",
                  labels={"cp": "Chest Pain Type", "target": "Average Risk"},
                  color="target", color_continuous_scale="Reds")
     fig.update_layout(xaxis=dict(
@@ -37,7 +37,7 @@ def get_fig_Chest_Pain_Type(data):
 def get_fig_Serum_cholestoral(data):
     fig, ax = plt.subplots()
     sns.histplot(data, x="chol", hue="target", bins=30, kde=True, ax=ax)
-    ax.set_title("Cholesterol Distribution by Hypertension Risk")
+    ax.set_title("Cholesterol Distribution by Cardiovascular Risk")
     ax.set_xlabel("Serum Cholesterol (mg/dl)")
     ax.set_ylabel("Count")
     return fig
@@ -45,7 +45,7 @@ def get_fig_Serum_cholestoral(data):
 @st.cache_resource
 def get_fig_Maximum_heart_rate(data):
     fig = px.box(data, x="target", y="thalach",
-                 title="Heart Rate Distribution by Hypertension Risk",
+                 title="Heart Rate Distribution by Cardiovascular Risk",
                  labels={"target": "Risk (0=No, 1=Yes)", "thalach": "Max Heart Rate"},
                  color="target", color_discrete_sequence=["#2ca02c", "#d62728"])
     return fig
@@ -53,7 +53,7 @@ def get_fig_Maximum_heart_rate(data):
 @st.cache_resource
 def get_fig_ST_depression(data):
     fig = px.violin(data, y="oldpeak", x="target", box=True, points="all",
-                    title="ST Depression Distribution by Hypertension Risk",
+                    title="ST Depression Distribution by Cardiovascular Risk",
                     labels={"target": "Risk (0=No, 1=Yes)", "oldpeak": "ST Depression"},
                     color="target", color_discrete_sequence=["#1f77b4", "#ff7f0e"])
     return fig
@@ -117,10 +117,10 @@ pos_perc = model.predict_proba(inputs)[0][1]
 
 # Display prediction results
 if result == 1:
-    result_text = "**High Risk**: You are at risk for hypertension."
+    result_text = "**High Risk**: You are at risk for cardiovascular disease."
     result_color = "red"
 else:
-    result_text = "**Low Risk**: You are not at risk for hypertension."
+    result_text = "**Low Risk**: You are not at risk for cardiovascular disease."
     result_color = "green"
 
 perc = f"{max(neg_perc, pos_perc)*100:.2f}%"
@@ -128,7 +128,7 @@ perc = f"{max(neg_perc, pos_perc)*100:.2f}%"
 # Warning Message
 st.write("""
     **Important Reminder**:
-    Hypertension is a serious health condition that should not be ignored. Please consult a doctor for a full diagnosis and treatment plan.
+    Cardiovascular disease is a serious health condition that should not be ignored. Please consult a doctor for a full diagnosis and treatment plan.
 """)
 start_text = f"""
 Based on the inputs, this program estimates that the patient *{result_text}* with a **{perc}** probability.
@@ -139,7 +139,7 @@ st.write("-"*50)
 end_text = """
 **Important Warning:**
 
-If you have been diagnosed with or suspect hypertension, please take immediate steps to manage your condition:
+If you have been diagnosed with or suspect cardiovascular disease, please take immediate steps to manage your condition:
 
 1. **Relax**: Try to stay calm and practice deep breathing exercises.
 2. **Avoid Stimulants**: Limit caffeine, nicotine, and alcohol consumption.
@@ -155,13 +155,13 @@ def stream_data():
         time.sleep(0.02)
 
     if result == 1:
-        st.error(f"⚠️ The patient is at risk of hypertension! with {perc}")
+        st.error(f"⚠️ The patient is at risk of cardiovascular disease! with {perc}")
         st.image("https://media.mehrnews.com/d/2018/11/05/4/2947868.jpg", width=600)
         for word in end_text.split(" "):
             yield word + " "
             time.sleep(0.02)
     else: 
-             st.success(f"✅ The patient is not at risk of hypertension with {perc}.  ")
+             st.success(f"✅ The patient is not at risk of cardiovascular disease with {perc}.  ")
              st.image("https://astrologer.swayamvaralaya.com/wp-content/uploads/2012/08/health1.jpg", width=600)
 
 if st.button("**PREDICT**"):
