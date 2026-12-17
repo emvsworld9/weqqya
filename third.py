@@ -39,23 +39,23 @@ with st.form(key='prediction_form'):
         st.write("")
         st.write("")
         st.write("")
-        ever_married = st.selectbox('Select Ever Married', [ 'No','Yes'])
+        ever_married = st.selectbox('Ever Married', [ 'No','Yes'])
         st.write("")
         st.write("")
         st.write("")
         st.write("")
-        smoking_status = st.selectbox('Select Smoking Status', [ 'Never smoke','Yes'])
+        smoking_status = st.selectbox('Select Smoking Status', [ 'Never smoked','Currently smokes'])
         st.write("")
         st.write("")
         st.write("")
         st.write("")
     with col2:
-        hypertension = st.selectbox('Select Hypertension', [ 'Not Hade hypertension','Ever had hypertension'])
+        hypertension = st.selectbox('Select Hypertension', [ 'Never had hypertension','Had hypertension'])
         st.write("")
         st.write("")
         st.write("")
         st.write("")
-        heart_disease = st.selectbox('Select Heart Disease', ['Not Hade heart_disease','Ever had heart_disease' ])
+        heart_disease = st.selectbox('Select Heart Disease', ['Never had heart disease','Had heart disease'])
         st.write("")
         st.write("")
         st.write("")
@@ -90,13 +90,13 @@ def transform_ever_married(df):
     return 1 if df['ever_married'] == 'Yes' else 0    
 
 def transform_smoking_status(df):
-    return 0 if df['smoking_status'] == 'Never smoke' else 1
+    return 0 if df['smoking_status'] == 'Never smoked' else 1
 
 def transform_hypertension(df):
-    return 1 if df['hypertension'] == 'Ever had hypertension' else 0  
+    return 1 if df['hypertension'] == 'Had hypertension' else 0  
 
 def transform_heart_disease(df):
-    return 1 if df['heart_disease'] == 'Ever had heart_disease' else 0     
+    return 1 if df['heart_disease'] == 'Had heart disease' else 0     
  
         
     
@@ -283,16 +283,16 @@ con = st.sidebar.button('show')
 if con :
     if risk_factor == 'Hypertension':
         st.plotly_chart(get_fig_hypertension(data), width="stretch")
-        st.write("The line show a positive correlation. As hypertension increases, the probability of having a stroke also increases")
+        st.write("The line shows a positive correlation. As hypertension increases, the probability of having a stroke also increases")
     elif risk_factor == 'Heart Disease':
         st.plotly_chart(get_fig_heart_disease(data), width="stretch")
-        st.write("The line show a positive correlation. As heart_disease increases, the probability of having a stroke also increases")
+        st.write("The line shows a positive correlation. As heart_disease increases, the probability of having a stroke also increases")
     elif risk_factor == 'BMI':
         st.plotly_chart(get_fig_BMI(data), width="stretch")
-        st.write("The line show a positive correlation. As BMI increases, the probability of having a stroke A slight increases")
+        st.write("The line shows a positive correlation. As BMI increases, the probability of having a stroke A slight increases")
     elif risk_factor =='Age':
         st.pyplot(get_fig_age(data))
         st.write("Stroke cases (stroke=1, orange) are more prevalent in middle-aged and older individuals (40+ years), aligning with known medical research that stroke risks increase with age. The density plot further confirms that stroke cases (stroke=1) peak around 50 to 70 years, This suggests that stroke is more common in older populations compared to younger individuals.")
     else:
         st.plotly_chart(get_fig_glucose(data), width="stretch")
-        st.write("The line show a positive correlation. As avg_glucose_level increases, the probability of having a stroke also increases")
+        st.write("The line shows a positive correlation. As avg_glucose_level increases, the probability of having a stroke also increases")

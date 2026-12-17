@@ -60,11 +60,11 @@ def get_fig_ST_depression(data):
 
 # Visualization Selection
 st.sidebar.subheader("Visualize Risk Factors")
-risk_factor = st.sidebar.selectbox('Select a Risk Factor', ['Chest Pain Type', 'Serum Cholestoral', 'Maximum Heart Rate', 'ST Depression'])
+risk_factor = st.sidebar.selectbox('Select a Risk Factor', ['Chest Pain Type', 'Serum Cholesterol', 'Maximum Heart Rate', 'ST Depression'])
 
 if risk_factor == 'Chest Pain Type':
     st.plotly_chart(get_fig_Chest_Pain_Type(df), width="stretch")
-elif risk_factor == 'Serum Cholestoral':
+elif risk_factor == 'Serum Cholesterol':
     st.pyplot(get_fig_Serum_cholestoral(df))
 elif risk_factor == 'Maximum Heart Rate':
     st.plotly_chart(get_fig_Maximum_heart_rate(df), width="stretch")

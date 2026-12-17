@@ -46,17 +46,17 @@ st.header("Enter patient details")
 col1, col2 = st.columns(2)
 gender = col1.selectbox("Gender", label_encoders['gender'].classes_,help="Select your gender")
 age = col2.slider("**Age**", 10, 100, 20, help="Enter your age.")
-hypertension_1 = col1.selectbox("**Do you have hypertension**", ["yes","no"], help="Select that you have hypertension or not")
+hypertension_1 = col1.selectbox("**Do you have hypertension**", ["yes","no"], help="Select whether you have hypertension or not")
 if hypertension_1 == "yes":
     hypertension=1
 else:
     hypertension=0
-heart_disease_1 = col1.selectbox("**Do you have Heart Disease**", ["yes","no"], help="Select that you have Heart Disease or not")
+heart_disease_1 = col1.selectbox("**Do you have heart disease**", ["yes","no"], help="Select whether you have heart disease or not")
 if heart_disease_1 == "yes":
     heart_disease=1
 else:
     heart_disease=0
-smoking = col1.selectbox("Smoking History", label_encoders['smoking_history'].classes_,help="Select your type")
+smoking = col1.selectbox("Smoking History", label_encoders['smoking_history'].classes_,help="Select your smoking history")
 bmi = col2.slider("**BMI**", 10, 60, 15, step=1, help="Insert your BMI")
 hba1c = col1.slider("**HbA1c Level**", 2, 20, 8, step=1, help="Insert your HbA1c Level")
 glucose = col2.slider("**Blood Glucose Level**", 50, 500, 200, step=1, help="Insert your Blood Glucose Level")
