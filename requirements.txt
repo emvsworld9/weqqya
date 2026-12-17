@@ -1,7 +1,8 @@
 streamlit>=1.49
-scikit-learn
+scikit-learn==1.7.2
 pandas
-numpy
+numpy>=2.1
+scipy>=1.14
 matplotlib
 seaborn
 plotly
