@@ -17,7 +17,7 @@ data = pd.read_csv(r"data/df_cleaned_stroke.csv")
 
 
 columns_to_drop = ['work_type', 'Residence_type']
-data.drop(columns=columns_to_drop, axis=1, inplace=True)
+data.drop(columns=columns_to_drop, inplace=True)
 X = data.drop('stroke', axis=1)  # split features
 y = data['stroke']  # split target
 
