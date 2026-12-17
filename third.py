@@ -10,7 +10,7 @@ import time as time
 
 st.title('Stroke Prediction System 🧠')
 image_url = "https://my.clevelandclinic.org/-/scassets/images/org/patient-experience/patient-stories/173-advanced-stroke-procedure-saves-patient-after-deep-brain-bleed/deep-brain-bleeds-new-2.gif"
-st.image(image_url, caption="Real-time visualization of a deep brain stroke — emphasizing the urgency of early detection and prevention.", use_container_width=True)
+st.image(image_url, caption="Real-time visualization of a deep brain stroke — emphasizing the urgency of early detection and prevention.", width="stretch")
 
 
 data = pd.read_csv(r"data/df_cleaned_stroke.csv")
@@ -282,17 +282,17 @@ con = st.sidebar.button('show')
 
 if con :
     if risk_factor == 'Hypertension':
-        st.plotly_chart(get_fig_hypertension(data), use_container_width=True)
+        st.plotly_chart(get_fig_hypertension(data), width="stretch")
         st.write("The line show a positive correlation. As hypertension increases, the probability of having a stroke also increases")
     elif risk_factor == 'Heart Disease':
-        st.plotly_chart(get_fig_heart_disease(data), use_container_width=True)
+        st.plotly_chart(get_fig_heart_disease(data), width="stretch")
         st.write("The line show a positive correlation. As heart_disease increases, the probability of having a stroke also increases")
     elif risk_factor == 'BMI':
-        st.plotly_chart(get_fig_BMI(data), use_container_width=True)
+        st.plotly_chart(get_fig_BMI(data), width="stretch")
         st.write("The line show a positive correlation. As BMI increases, the probability of having a stroke A slight increases")
     elif risk_factor =='Age':
         st.pyplot(get_fig_age(data))
         st.write("Stroke cases (stroke=1, orange) are more prevalent in middle-aged and older individuals (40+ years), aligning with known medical research that stroke risks increase with age. The density plot further confirms that stroke cases (stroke=1) peak around 50 to 70 years, This suggests that stroke is more common in older populations compared to younger individuals.")
     else:
-        st.plotly_chart(get_fig_glucose(data), use_container_width=True)
+        st.plotly_chart(get_fig_glucose(data), width="stretch")
         st.write("The line show a positive correlation. As avg_glucose_level increases, the probability of having a stroke also increases")

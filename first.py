@@ -10,7 +10,7 @@ import plotly.express as px
 # App Title and Intro
 st.title('Cardiovascular Risk Prediction System')
 image_url = "https://th.bing.com/th/id/OIP.3OHMSFQptjBxVUPoNPGxsQHaFX?w=510&h=370&rs=1&pid=ImgDetMain"
-st.image(image_url, caption="Early detection and prevention of cardiovascular disease is key to a healthier life.", use_container_width=True)
+st.image(image_url, caption="Early detection and prevention of cardiovascular disease is key to a healthier life.", width="stretch")
 st.write("**Welcome to the Cardiovascular Risk Prediction System!**\n"
          "This app uses machine learning to predict the likelihood of cardiovascular disease based on various clinical factors.\n"
          "Please enter your information below and get insights about your health risk.\n")
@@ -63,13 +63,13 @@ st.sidebar.subheader("Visualize Risk Factors")
 risk_factor = st.sidebar.selectbox('Select a Risk Factor', ['Chest Pain Type', 'Serum Cholestoral', 'Maximum Heart Rate', 'ST Depression'])
 
 if risk_factor == 'Chest Pain Type':
-    st.plotly_chart(get_fig_Chest_Pain_Type(df), use_container_width=True)
+    st.plotly_chart(get_fig_Chest_Pain_Type(df), width="stretch")
 elif risk_factor == 'Serum Cholestoral':
     st.pyplot(get_fig_Serum_cholestoral(df))
 elif risk_factor == 'Maximum Heart Rate':
-    st.plotly_chart(get_fig_Maximum_heart_rate(df), use_container_width=True)
+    st.plotly_chart(get_fig_Maximum_heart_rate(df), width="stretch")
 else:
-    st.plotly_chart(get_fig_ST_depression(df), use_container_width=True)
+    st.plotly_chart(get_fig_ST_depression(df), width="stretch")
 
 # Load Model and Scaler
 scaler = joblib.load(r'models/scaler.pkl')
